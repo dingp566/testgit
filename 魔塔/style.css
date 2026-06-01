@@ -1,0 +1,568 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.screen {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#menu-screen {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.game-title {
+    font-size: 4rem;
+    color: #ffd700;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.8), 0 0 30px rgba(255,215,0,0.5);
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+}
+
+.game-subtitle {
+    font-size: 1.5rem;
+    color: #ff6b35;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.menu-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3e 100%);
+    border: 3px solid #ffd700;
+    color: #ffd700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 200px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(255,215,0,0.2);
+}
+
+.menu-btn:hover {
+    background: linear-gradient(180deg, #3a3a5a 0%, #2a2a4e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+}
+
+.menu-btn:active {
+    transform: translateY(1px);
+}
+
+.panel {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(26,26,46,0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+}
+
+.panel h2 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.help-content {
+    text-align: left;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.help-content ul {
+    margin-left: 25px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#game-screen {
+    padding: 10px;
+}
+
+.game-layout {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.status-panel {
+    background: rgba(26,26,46,0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+}
+
+.status-panel h2 {
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.status-icon {
+    font-size: 1.3rem;
+    margin-right: 8px;
+}
+
+.status-label {
+    color: #aaa;
+    margin-right: 5px;
+}
+
+.status-value {
+    color: #ffd700;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.keys-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+}
+
+.keys-section h3 {
+    color: #ffd700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.key-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.key-icon {
+    font-size: 1.3rem;
+    margin-right: 8px;
+}
+
+.key-count {
+    color: #fff;
+    font-weight: bold;
+}
+
+.game-buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3e 100%);
+    border: 2px solid #ff6b35;
+    color: #ff6b35;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    background: linear-gradient(180deg, #3a3a5a 0%, #2a2a4e 100%);
+}
+
+.map-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#game-canvas {
+    border: 4px solid #ffd700;
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.3);
+    image-rendering: pixelated;
+}
+
+.touch-controls {
+    display: none;
+}
+
+.message-panel {
+    background: rgba(26,26,46,0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+}
+
+.message-panel h2 {
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.message-log {
+    height: 280px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.message-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-log::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+.message-log::-webkit-scrollbar-thumb {
+    background: #ffd700;
+    border-radius: 3px;
+}
+
+.message-log p {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #333;
+}
+
+#battle-screen {
+    padding: 20px;
+}
+
+.battle-container {
+    background: rgba(26,26,46,0.98);
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.battle-title {
+    font-size: 2rem;
+    color: #ff6b35;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.battle-combatants {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.combatant {
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 150px;
+}
+
+.player-side {
+    background: rgba(65,105,225,0.2);
+    border: 2px solid #4169e1;
+}
+
+.enemy-side {
+    background: rgba(255,68,68,0.2);
+    border: 2px solid #ff4444;
+}
+
+.combatant-sprite {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.combatant-name {
+    font-size: 1.3rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+.combatant-stats {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.battle-vs {
+    font-size: 2.5rem;
+    color: #ff6b35;
+    font-weight: bold;
+}
+
+.battle-log {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    height: 150px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.battle-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+.battle-log::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+.battle-log::-webkit-scrollbar-thumb {
+    background: #ff6b35;
+    border-radius: 3px;
+}
+
+.battle-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.battle-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3e 100%);
+    border: 3px solid #ff6b35;
+    color: #ff6b35;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.battle-btn:hover {
+    background: linear-gradient(180deg, #3a3a5a 0%, #2a2a4e 100%);
+    transform: translateY(-2px);
+}
+
+#gameover-screen {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.gameover-container {
+    background: rgba(26,26,46,0.95);
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    padding: 40px;
+}
+
+#gameover-title {
+    font-size: 3rem;
+    color: #ff4444;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+#gameover-message {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: #aaa;
+}
+
+.gameover-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 850px) {
+    .game-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .status-panel {
+        width: 100%;
+        max-width: 352px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .status-panel h2 {
+        width: 100%;
+    }
+    
+    .status-item {
+        width: calc(50% - 10px);
+    }
+    
+    .keys-section {
+        width: 100%;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+    
+    .game-buttons {
+        flex-direction: row;
+        width: 100%;
+    }
+    
+    .game-buttons button {
+        flex: 1;
+    }
+    
+    .message-panel {
+        width: 100%;
+        max-width: 352px;
+    }
+    
+    .message-log {
+        height: 120px;
+    }
+    
+    .touch-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .touch-row {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+    }
+    
+    .touch-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3e 100%);
+        border: 2px solid #ffd700;
+        color: #ffd700;
+        cursor: pointer;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .touch-btn:active {
+        background: linear-gradient(180deg, #3a3a5a 0%, #2a2a4e 100%);
+    }
+}
+
+@media (max-width: 450px) {
+    .game-title {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+    
+    .game-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    #game-canvas {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+    }
+    
+    .battle-combatants {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.map-area {
+    position: relative;
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(26, 26, 46, 0.98);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 12px;
+    z-index: 1000;
+    pointer-events: none;
+    width: 352px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.tooltip h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tooltip .stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.tooltip .stat-label {
+    color: #aaa;
+}
+
+.tooltip .stat-value {
+    color: #fff;
+    font-weight: bold;
+}
+
+.tooltip .reward-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #444;
+}
+
+.tooltip .damage-info {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+}
+
+.tooltip .damage-value {
+    color: #ff6b35;
+    font-weight: bold;
+}

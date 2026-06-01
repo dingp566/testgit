@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魔塔 - Magic Tower</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="menu-screen" class="screen">
+            <h1 class="game-title">魔塔</h1>
+            <p class="game-subtitle">Magic Tower</p>
+            <div class="menu-buttons">
+                <button id="btn-new-game" class="menu-btn">新游戏</button>
+                <button id="btn-continue" class="menu-btn" style="display: none;">继续游戏</button>
+                <button id="btn-help" class="menu-btn">游戏说明</button>
+            </div>
+            <div id="help-panel" class="panel" style="display: none;">
+                <h2>游戏说明</h2>
+                <div class="help-content">
+                    <p><strong>目标：</strong>攀登到魔塔顶层，击败所有怪物！</p>
+                    <p><strong>操作说明：</strong></p>
+                    <ul>
+                        <li>方向键 / WASD - 移动</li>
+                        <li>空格键 / 回车 - 确认 / 交互</li>
+                        <li>S - 保存游戏</li>
+                        <li>L - 读取存档</li>
+                        <li>M - 返回菜单</li>
+                        <li>鼠标悬停在怪物上查看属性！</li>
+                    </ul>
+                    <p><strong>提示：</strong>合理分配攻防，收集钥匙开门，善用道具！</p>
+                </div>
+                <button id="btn-close-help" class="menu-btn">返回</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen" style="display: none;">
+            <div class="game-layout">
+                <div class="status-panel">
+                    <h2>玩家状态</h2>
+                    <div class="status-item">
+                        <span class="status-icon">❤️</span>
+                        <span class="status-label">生命：</span>
+                        <span id="stat-hp" class="status-value">1000</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⚔️</span>
+                        <span class="status-label">攻击：</span>
+                        <span id="stat-attack" class="status-value">10</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">🛡️</span>
+                        <span class="status-label">防御：</span>
+                        <span id="stat-defense" class="status-value">10</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">💰</span>
+                        <span class="status-label">金币：</span>
+                        <span id="stat-gold" class="status-value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⭐</span>
+                        <span class="status-label">经验：</span>
+                        <span id="stat-exp" class="status-value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">📊</span>
+                        <span class="status-label">等级：</span>
+                        <span id="stat-level" class="status-value">1</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">🏰</span>
+                        <span class="status-label">层数：</span>
+                        <span id="stat-floor" class="status-value">1</span>
+                    </div>
+                    <div class="keys-section">
+                        <h3>钥匙</h3>
+                        <div class="key-item">
+                            <span class="key-icon" style="color: #ffd700;">🗝️</span>
+                            <span id="key-yellow" class="key-count">0</span>
+                        </div>
+                        <div class="key-item">
+                            <span class="key-icon" style="color: #4169e1;">🗝️</span>
+                            <span id="key-blue" class="key-count">0</span>
+                        </div>
+                        <div class="key-item">
+                            <span class="key-icon" style="color: #ff4444;">🗝️</span>
+                            <span id="key-red" class="key-count">0</span>
+                        </div>
+                    </div>
+                    <div class="game-buttons">
+                        <button id="btn-save" class="game-btn">保存 (S)</button>
+                        <button id="btn-menu" class="game-btn">菜单 (M)</button>
+                    </div>
+                </div>
+                <div class="map-area">
+                    <canvas id="game-canvas" width="352" height="352"></canvas>
+                    <div id="tooltip" class="tooltip" style="display: none;"></div>
+                    <div class="touch-controls">
+                        <div class="touch-row">
+                            <div></div>
+                            <button class="touch-btn" data-dir="up">↑</button>
+                            <div></div>
+                        </div>
+                        <div class="touch-row">
+                            <button class="touch-btn" data-dir="left">←</button>
+                            <button class="touch-btn" data-dir="ok">OK</button>
+                            <button class="touch-btn" data-dir="right">→</button>
+                        </div>
+                        <div class="touch-row">
+                            <div></div>
+                            <button class="touch-btn" data-dir="down">↓</button>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="message-panel">
+                    <h2>消息</h2>
+                    <div id="message-log" class="message-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="battle-screen" class="screen" style="display: none;">
+            <div class="battle-container">
+                <div class="battle-title">⚔️ 战斗开始 ⚔️</div>
+                <div class="battle-combatants">
+                    <div class="combatant player-side">
+                        <div class="combatant-sprite">🧙</div>
+                        <div class="combatant-name">勇者</div>
+                        <div class="combatant-stats">
+                            <div>❤️ <span id="battle-player-hp">1000</span></div>
+                            <div>⚔️ <span id="battle-player-atk">10</span></div>
+                            <div>🛡️ <span id="battle-player-def">10</span></div>
+                        </div>
+                    </div>
+                    <div class="battle-vs">VS</div>
+                    <div class="combatant enemy-side">
+                        <div id="battle-enemy-sprite" class="combatant-sprite">👹</div>
+                        <div id="battle-enemy-name" class="combatant-name">怪物</div>
+                        <div class="combatant-stats">
+                            <div>❤️ <span id="battle-enemy-hp">100</span></div>
+                            <div>⚔️ <span id="battle-enemy-atk">20</span></div>
+                            <div>🛡️ <span id="battle-enemy-def">5</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="battle-log" id="battle-log"></div>
+                <div class="battle-controls">
+                    <button id="btn-battle-attack" class="battle-btn">攻击 (空格)</button>
+                    <button id="btn-battle-flee" class="battle-btn">逃跑</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameover-screen" class="screen" style="display: none;">
+            <div class="gameover-container">
+                <h1 id="gameover-title">游戏结束</h1>
+                <p id="gameover-message">勇者倒下了...</p>
+                <div class="gameover-buttons">
+                    <button id="btn-restart" class="menu-btn">重新开始</button>
+                    <button id="btn-to-menu" class="menu-btn">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
